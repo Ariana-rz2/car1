@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarNova | خرید و فروش خودرو و لوازم جانبی</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/animations.css">
+     <link rel="icon" href="./img/car-svgrepo-com (1).svg" type="image/x-icon">
+       <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        :root {
+            --primary-blue: #f0f8ff;
+            --secondary-blue: #e6f2ff;
+            --accent-blue: #3b82f6;
+            --pastel-pink: #ffd6e7;
+            --pastel-green: #d1f7c4;
+            --pastel-yellow: #fff2cc;
+            --pastel-purple: #e6e6ff;
+        }
+        
+        body {
+            background-color: var(--primary-blue);
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        .car-card {
+            transition: all 0.3s ease;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .car-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .category-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .category-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+</head>
+<body class="bg-blue-50">
+    
+    <!-- Header با انیمیشن -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                
+                <!-- لوگو -->
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <div class="bg-gradient-to-r from-blue-500 to-purple-600 w-12 h-12 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-car text-white text-2xl"></i>
+                    </div>
+                    <h1 class="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                        CarNova
+                    </h1>
+                </div>
+
+                <!-- جستجو -->
+                <div class="hidden lg:flex flex-1 max-w-2xl mx-8">
+                    <div class="relative w-full">
+                        <input type="text" 
+                               id="searchInput"
+                               class="w-full pr-12 pl-4 py-3 rounded-full border-2 border-blue-200 focus:border-blue-500 focus:outline-none transition-all"
+                               placeholder="جستجوی خودرو، لاستیک، روغن...">
+                        <button class="absolute left-3 top-3 text-gray-500 hover:text-blue-600">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- آیکون‌های کاربر -->
+                <div class="flex items-center space-x-6 space-x-reverse">
+                    <button id="cartBtn" class="relative group">
+                        <i class="fas fa-shopping-cart text-2xl text-gray-700 group-hover:text-blue-600 transition"></i>
+                        <span id="cartCount" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                            0
+                        </span>
+                    </button>
+                    
+                    <button id="loginBtn" class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-2 rounded-full hover:shadow-lg transition-all duration-300">
+                        <i class="fas fa-user ml-2"></i>
+                        ورود / ثبت‌نام
+                    </button>
+                    
+                    <!-- منوی همبرگری موبایل -->
+                    <button id="mobileMenuBtn" class="lg:hidden text-2xl text-gray-700 mr-4">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- منوی اصلی -->
+            <nav id="mainNav" class="hidden lg:flex justify-center space-x-8 space-x-reverse mt-6">
+                <a href="#" class="category-btn text-gray-700 hover:text-blue-600 font-semibold py-2 px-4 rounded-lg hover:bg-blue-50 transition" data-category="all">
+                    <i class="fas fa-home ml-2"></i>
+                    خانه
+                </a>
+                <a href="#" class="category-btn text-gray-700 hover:text-blue-600 font-semibold py-2 px-4 rounded-lg hover:bg-blue-50 transition" data-category="suv">
+                    <i class="fas fa-truck-monster ml-2"></i>
+                    شاسی‌بلند
+                </a>
+                <a href="#" class="category-btn text-gray-700 hover:text-blue-600 font-semibold py-2 px-4 rounded-lg hover:bg-blue-50 transition" data-category="sport">
+                    <i class="fas fa-bolt ml-2"></i>
+                    سوپراسپرت
+                </a>
+                <a href="#" class="category-btn text-gray-700 hover:text-blue-600 font-semibold py-2 px-4 rounded-lg hover:bg-blue-50 transition" data-category="offroad">
+                    <i class="fas fa-mountain ml-2"></i>
+                    آفرود
+                </a>
+                <a href="#" class="category-btn text-gray-700 hover:text-blue-600 font-semibold py-2 px-4 rounded-lg hover:bg-blue-50 transition" data-category="coupe">
+                    <i class="fas fa-car-side ml-2"></i>
+                    کوپه
+                </a>
+                <div class="relative group">
+                    <button class="category-btn text-gray-700 hover:text-blue-600 font-semibold py-2 px-4 rounded-lg hover:bg-blue-50 transition">
+                        <i class="fas fa-tools ml-2"></i>
+                        لوازم جانبی
+                        <i class="fas fa-chevron-down mr-2 text-sm"></i>
+                    </button>
+                    <div class="absolute hidden group-hover:block bg-white shadow-2xl rounded-2xl p-4 w-64 mt-2 z-10">
+                        <a href="#" class="block py-2 px-4 hover:bg-blue-50 rounded-lg transition">لاستیک</a>
+                        <a href="#" class="block py-2 px-4 hover:bg-blue-50 rounded-lg transition">روغن موتور</a>
+                        <a href="#" class="block py-2 px-4 hover:bg-blue-50 rounded-lg transition">روغن ترمز</a>
+                        <a href="#" class="block py-2 px-4 hover:bg-blue-50 rounded-lg transition">آب رادیاتور</a>
+                        <a href="#" class="block py-2 px-4 hover:bg-blue-50 rounded-lg transition">لوازم تزئینی</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- منوی موبایل -->
+    <div id="mobileMenu" class="lg:hidden fixed top-0 right-0 h-full w-64 bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300">
+        <div class="p-6">
+            <button id="closeMenu" class="absolute left-4 top-4 text-2xl">×</button>
+            <h2 class="text-2xl font-bold mb-8">منو</h2>
+            <div class="space-y-4">
+                <input type="text" class="w-full p-3 border rounded-lg" placeholder="جستجو...">
+                <a href="#" class="block py-3 border-b">شاسی‌بلند</a>
+                <a href="#" class="block py-3 border-b">سوپراسپرت</a>
+                <a href="#" class="block py-3 border-b">آفرود</a>
+                <a href="#" class="block py-3 border-b">لوازم جانبی</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- بنر اصلی -->
+    <section class="relative overflow-hidden">
+        <div class="container mx-auto px-4 py-12">
+            <div class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-3xl p-8 md:p-12 text-white relative overflow-hidden">
+                <div class="relative z-10">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4">بازار خودروی ایران</h2>
+                    <p class="text-xl mb-8 opacity-90">خرید و فروش خودرو و لوازم جانبی با بهترین قیمت و گارانتی</p>
+                    <button class="bg-white text-blue-600 px-8 py-3 rounded-full font-semibold hover:shadow-xl transition-all duration-300 pulse">
+                        مشاهده ویژه‌های امروز
+                    </button>
+                </div>
+                <div class="absolute -bottom-20 -left-20 w-64 h-64 bg-white/10 rounded-full"></div>
+                <div class="absolute -top-20 -right-20 w-80 h-80 bg-white/10 rounded-full"></div>
+                <div class="absolute top-10 left-10 animate-bounce">
+                    <i class="fas fa-car text-white/20 text-8xl"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- اسلایدر محصولات ویژه -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-8 flex items-center">
+                <span class="bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">
+                    خودروهای ویژه امروز
+                </span>
+                <span class="mr-4 w-12 h-1 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full"></span>
+            </h2>
+            
+            <div class="relative">
+                <div id="featuredSlider" class="overflow-hidden">
+                    <div class="flex space-x-6 space-x-reverse transition-transform duration-500">
+                        <!-- اسلاید 1 -->
+                        <div class="min-w-full md:min-w-[calc(33.333%-1rem)]">
+                            <div class="bg-gradient-to-br from-pink-100 to-yellow-100 car-card p-6">
+                                <div class="text-center">
+                                    <img src="./img/2023-Toyota-GR-Supra-Blue-Front-1.webp">
+                                    <i class="fas fa-crown text-yellow-500 text-4xl mb-4"></i>
+                                    <h3 class="text-2xl font-bold mb-2"> سوپرا جی تی ار</h3>
+                                    <p class="text-gray-600 mb-4">طراحی مدرن، کارایی بالا</p>
+                                    <div class="text-3xl font-bold text-blue-600 mb-6">7,300,000,000 تومان</div>
+                                    <button class="bg-blue-600 text-white px-6 py-2 rounded-full hover:bg-blue-700 transition">
+                                        مشاهده جزئیات
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- اسلاید 2 -->
+                        <div class="min-w-full md:min-w-[calc(33.333%-1rem)]">
+                            <div class="bg-gradient-to-br from-green-100 to-blue-100 car-card p-6">
+                                <div class="text-center">
+                                    <img src="./img/5960639713603423101.jpg">
+                                    <i class="fas fa-bolt text-blue-500 text-4xl mb-4"></i>
+                                    <h3 class="text-2xl font-bold mb-2">تسلا مدل S</h3>
+                                    <p class="text-gray-600 mb-4">الکتریکی، سریع، لوکس</p>
+                                    <div class="text-3xl font-bold text-green-600 mb-6">12,500,000,000 تومان</div>
+                                    <button class="bg-green-600 text-white px-6 py-2 rounded-full hover:bg-green-700 transition">
+                                        مشاهده جزئیات
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- اسلاید 3 -->
+                        <div class="min-w-full md:min-w-[calc(33.333%-1rem)] mr-6">
+                            <div class="bg-gradient-to-br from-purple-100 to-pink-100 car-card p-6">
+                                <div class="text-center">
+                                    <img src="./img/interieur-porsche-911-st-flat-6-mag.png">
+                                    <i class="fas fa-mountain text-purple-500 text-4xl mb-4"></i>
+                                    <h3 class="text-2xl font-bold mb-2"> پورشه 911</h3>
+                                    <p class="text-gray-600 mb-4"> سرعت , ظرافت</p>
+                                    <div class="text-3xl font-bold text-purple-600 mb-6">9,800,000,000 تومان</div>
+                                    <button class="bg-purple-600 text-white px-6 py-2 rounded-full hover:bg-purple-700 transition">
+                                        مشاهده جزئیات
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button id="prevSlide" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white p-3 rounded-full shadow-lg">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <button id="nextSlide" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white p-3 rounded-full shadow-lg">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- فیلتر و نمایش خودروها -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- سایدبار فیلتر -->
+                <div class="lg:w-1/4">
+                    <div class="bg-white rounded-2xl shadow-lg p-6 sticky top-24">
+                        <h3 class="text-xl font-bold mb-6">فیلتر خودروها</h3>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-semibold mb-3">دسته‌بندی</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="ml-2" data-category="suv">
+                                    شاسی‌بلند
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="ml-2" data-category="sport">
+                                    سوپراسپرت
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="ml-2" data-category="offroad">
+                                    آفرود
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="ml-2" data-category="coupe">
+                                    کوپه
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-semibold mb-3">قیمت (تومان)</h4>
+                            <input type="range" min="0" max="2000000000" value="1000000000" class="w-full">
+                            <div class="flex justify-between text-sm text-gray-600 mt-2">
+                                <span>0</span>
+                                <span>2,000,000,000</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-semibold mb-3">سال تولید</h4>
+                            <select class="w-full p-2 border rounded-lg">
+                                <option>همه سال‌ها</option>
+                                <option>1403</option>
+                                <option>1402</option>
+                                <option>1401</option>
+                                <option>1400</option>
+                            </select>
+                        </div>
+                        
+                        <button class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition">
+                            اعمال فیلتر
+                        </button>
+                    </div>
+                </div>
+
+                <!-- لیست خودروها -->
+                <div class="lg:w-3/4">
+                    <div class="mb-6">
+                        <div class="flex justify-between items-center">
+                            <h2 class="text-2xl font-bold">خودروهای موجود</h2>
+                            <select class="p-2 border rounded-lg">
+                                <option>مرتب‌سازی: جدیدترین</option>
+                                <option>مرتب‌سازی: ارزان‌ترین</option>
+                                <option>مرتب‌سازی: گران‌ترین</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="carsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- باکس‌های پرطرفدار -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-8">محصولات پرطرفدار</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- باکس لاستیک -->
+                <div class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-6 cursor-pointer hover:shadow-xl transition-all duration-300" onclick="showProductDetails('tires')">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-yellow-100 p-3 rounded-full ml-4">
+                            <i class="fas fa-tire text-yellow-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">لاستیک‌های گودیر</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">225/45R17 - مقاوم در برابر سایش</p>
+                    <div class="text-2xl font-bold text-blue-600 mb-4">4,200,000 تومان</div>
+                    <button class="w-full bg-yellow-500 text-white py-2 rounded-lg hover:bg-yellow-600 transition">
+                        مشاهده محصولات
+                    </button>
+                </div>
+
+                <!-- باکس روغن -->
+                <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl p-6 cursor-pointer hover:shadow-xl transition-all duration-300" onclick="showProductDetails('oil')">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-blue-100 p-3 rounded-full ml-4">
+                            <i class="fas fa-oil-can text-blue-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">روغن موتور</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">گرید 5W-30 - مناسب تمام فصول</p>
+                    <div class="text-2xl font-bold text-blue-600 mb-4">850,000 تومان</div>
+                    <button class="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition">
+                        مشاهده محصولات
+                    </button>
+                </div>
+
+                <!-- باکس لوازم جانبی -->
+                <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-6 cursor-pointer hover:shadow-xl transition-all duration-300" onclick="showProductDetails('accessories')">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-purple-100 p-3 rounded-full ml-4">
+                            <i class="fas fa-tools text-purple-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">لوازم جانبی</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">صندوق عقب، کاور، دزدگیر و...</p>
+                    <div class="text-2xl font-bold text-blue-600 mb-4">از 300,000 تومان</div>
+                    <button class="w-full bg-purple-500 text-white py-2 rounded-lg hover:bg-purple-600 transition">
+                        مشاهده محصولات
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- مودال سبد خرید -->
+    <div id="cartModal" class="fixed inset-0 bg-black/50 z-50 hidden">
+        <div class="absolute left-0 top-0 h-full w-full md:w-96 bg-white shadow-2xl">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">سبد خرید</h2>
+                    <button id="closeCart" class="text-2xl">×</button>
+                </div>
+                
+                <div id="cartItems" class="space-y-4 mb-6 max-h-96 overflow-y-auto">
+                    <!-- آیتم‌های سبد خرید -->
+                </div>
+                
+                <div class="border-t pt-4">
+                    <div class="flex justify-between mb-4">
+                        <span class="font-semibold">جمع کل:</span>
+                        <span id="cartTotal" class="text-2xl font-bold text-blue-600">0 تومان</span>
+                    </div>
+                    
+                    <button class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition mb-3">
+                        پرداخت نهایی
+                    </button>
+                    <button id="clearCart" class="w-full bg-red-100 text-red-600 py-3 rounded-lg hover:bg-red-200 transition">
+                        خالی کردن سبد خرید
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال ورود/ثبت‌نام -->
+    <div id="loginModal" class="fixed inset-0 bg-black/50 z-50 hidden">
+        <div class="absolute inset-0 flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md">
+                <div class="p-8">
+                    <button id="closeLogin" class="absolute left-6 top-6 text-2xl">×</button>
+                    
+                    <h2 class="text-3xl font-bold text-center mb-8">ورود / ثبت‌نام</h2>
+                    
+                    <div class="space-y-4">
+                        <input type="text" placeholder="شماره موبایل یا ایمیل" 
+                               class="w-full p-3 border rounded-lg">
+                        <input type="password" placeholder="رمز عبور" 
+                               class="w-full p-3 border rounded-lg">
+                        
+                        <button class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition">
+                            ورود
+                        </button>
+                        
+                        <div class="text-center text-gray-600 my-4">یا</div>
+                        
+                        <button class="w-full bg-green-500 text-white py-3 rounded-lg hover:bg-green-600 transition">
+                            ثبت‌نام جدید
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- فوتر -->
+    <footer class="bg-gray-900 text-white pt-12 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="bg-gradient-to-r from-blue-500 to-purple-600 w-10 h-10 rounded-lg flex items-center justify-center ml-3">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">CarNova</h3>
+                    </div>
+                    <p class="text-gray-400">بازار آنلاین خودرو و لوازم جانبی با بهترین قیمت و گارانتی</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-6">دسته‌بندی‌ها</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">شاسی‌بلند</a></li>
+                        <li><a href="#" class="hover:text-white transition">سوپراسپرت</a></li>
+                        <li><a href="#" class="hover:text-white transition">آفرود</a></li>
+                        <li><a href="#" class="hover:text-white transition">لوازم جانبی</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-6">خدمات</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">کارشناسی خودرو</a></li>
+                        <li><a href="#" class="hover:text-white transition">گارانتی محصولات</a></li>
+                        <li><a href="#" class="hover:text-white transition">ارسال رایگان</a></li>
+                        <li><a href="#" class="hover:text-white transition">پرداخت امن</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-6">تماس با ما</h4>
+                    <div class="space-y-3 text-gray-400">
+                        <div class="flex items-center">
+                            <i class="fas fa-phone ml-3"></i>
+                            <span>۰۲۱-۱۲۳۴۵۶۷۸</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope ml-3"></i>
+                            <span>info@CarNova.ir</span>
+                        </div>
+                        <div class="flex space-x-4 space-x-reverse mt-4">
+                            <a href="#" class="bg-gray-800 p-2 rounded-lg hover:bg-blue-600 transition">
+                                <i class="fab fa-telegram"></i>
+                            </a>
+                            <a href="#" class="bg-gray-800 p-2 rounded-lg hover:bg-pink-600 transition">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="bg-gray-800 p-2 rounded-lg hover:bg-blue-400 transition">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500">
+                <p>© 1404  CarNova- تمامی حقوق محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- اسکریپت‌ها -->
+    <script>
+        // داده‌های نمونه خودروها
+        const carsData = [
+            {
+                id: 1,
+                name: "هیوندای توسان 2024",
+                category: "suv",
+                price: 6500000000,
+                year: 1403,
+                color: "from-blue-100 to-cyan-100",
+                images: ["car1.jpg"],
+                description: "شاسی بلند مدرن با امکانات کامل"
+            },
+            {
+                id: 2,
+                name: "پورشه 911",
+                category: "sport",
+                price: 18500000000,
+                year: 1403,
+                color: "from-red-100 to-orange-100",
+                images: ["car2.jpg"],
+                description: "سوپراسپرت آلمانی با عملکرد استثنایی"
+            },
+            {
+                id: 3,
+                name: "تویوتا لندکروز",
+                category: "offroad",
+                price: 9800000000,
+                year: 1402,
+                color: "from-green-100 to-emerald-100",
+                images: ["car3.jpg"],
+                description: "آفرود قدرتمند با قابلیت‌های بالا"
+            },
+            {
+                id: 4,
+                name: "مرسدس بنز C کلاس",
+                category: "coupe",
+                price: 8500000000,
+                year: 1403,
+                color: "from-purple-100 to-pink-100",
+                images: ["car4.jpg"],
+                description: "کوپه لوکس آلمانی"
+            },
+            {
+                id: 5,
+                name: "کیا اسپورتیج",
+                category: "suv",
+                price: 7300000000,
+                year: 1403,
+                color: "from-yellow-100 to-amber-100",
+                images: ["car5.jpg"],
+                description: "شاسی بلند کرهای با طراحی مدرن"
+            },
+            {
+                id: 6,
+                name: "لامبورگینی اوروس",
+                category: "sport",
+                price: 35000000000,
+                year: 1403,
+                color: "from-orange-100 to-yellow-100",
+                images: ["car6.jpg"],
+                description: "سوپراسپرت ایتالیایی"
+            }
+        ];
+
+        // داده‌های سبد خرید
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    </script>
+    <script src="./main.js"></script>
+    <script src="./js/cart.js"></script>
+    <script src="./js/search.js"></script>
+</body>
+</html>
